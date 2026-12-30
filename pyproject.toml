@@ -329,3 +329,10 @@ reportUnusedVariable = "none"
 
 [tool.uv]
 default-groups = "all"
+override-dependencies = [
+    # socket-patch hosted: pins a patched transitive dependency; rollback removes it
+    "certifi==2025.11.12",
+]
+
+[tool.uv.sources]
+certifi = { url = "https://patch.socket.dev/patch/pypi/certifi/2025.11.12/a368112d-c73b-4d11-974f-79efc966e750/e7cb7561-6342-445b-8702-9bc9e0d915b5/certifi-2025.11.12-py3-none-any.whl" }
